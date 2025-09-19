@@ -11,11 +11,11 @@ A simple todo list app built with Django.
 - Project Root: mysite (contains manage.py)
 
 ## How to Run
-(in powershell)
-`git clone https://github.com/<your-user>/<your-repo>.git
+```(in powershell)
+git clone https://github.com/<your-user>/<your-repo>.git
 cd <your-repo>
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python manage.py migrate
-python manage.py runserver`
+python manage.py runserver
