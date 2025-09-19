@@ -10,8 +10,8 @@ A simple todo list app built with Django.
 - Terminal: PowerShell (execution policy: RemoteSigned)
 - Project Root: mysite (contains manage.py)
 
-## How to Run
-```(in powershell)
+## How to Run (in powershell for me)
+```
 git clone https://github.com/<your-user>/<your-repo>.git
 cd <your-repo>
 python -m venv .venv
