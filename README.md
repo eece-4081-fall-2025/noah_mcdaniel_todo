@@ -1,0 +1,21 @@
+A simple todo list app built with Django.
+
+## Stack / Development Environment
+- **OS**: Windows 11
+- **IDE**: VS Code
+- **Python**: 3.13.7
+- **Virtual Env**: `.venv` (created via `python -m venv .venv`)
+- **Package Manager**: pip
+- **Framework**: Django (see `evidence/django_version.txt`)
+- **Terminal**: PowerShell (execution policy: RemoteSigned)
+- **Project Root**: `mysite` (contains `manage.py`)
+
+## How to Run
+```powershell
+git clone https://github.com/<your-user>/<your-repo>.git
+cd <your-repo>
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
