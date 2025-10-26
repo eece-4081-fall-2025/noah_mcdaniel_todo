@@ -21,6 +21,7 @@ python manage.py migrate
 python manage.py runserver
 
 ```
+Note: Initially, I built the app using only python. That is only possible on the admin UI.
 After running, copy paste the IP and type "/admin" after it.
 username: noahm
 password: ToDoNoah
