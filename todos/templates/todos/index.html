@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>My To-Do List</title>
+  <style>
+    body { font-family: system-ui, Arial; max-width: 720px; margin: 40px auto; }
+    header { display:flex; align-items:center; justify-content:space-between; }
+    form.add { display:grid; grid-template-columns: 1fr 1fr auto; gap:8px; margin:16px 0; }
+    ul { list-style: none; padding: 0; }
+    li { background:#fff; border:1px solid #ddd; border-radius:8px; padding:10px 12px; margin:8px 0; }
+    .meta { color:#666; font-size:0.9rem; white-space:pre-wrap; }
+    .actions a { margin-right:12px; text-decoration:none; }
+    .done { text-decoration: line-through; color:#888; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My To-Do List</h1>
+  </header>
+
+  <!-- Create -->
+  <form method="post" class="add">
+    {% csrf_token %}
+    <input name="title" placeholder="Task title" required />
+    <input name="notes" placeholder="Notes (optional)" />
+    <button type="submit">Add</button>
+  </form>
+
+  <!-- Read -->
+  <ul>
+    {% for t in tasks %}
+      <li>
+        <div class="{% if t.complete %}done{% endif %}">
+          <strong>{{ t.title }}</strong>
+        </div>
+        {% if t.notes %}
+          <div class="meta">{{ t.notes }}</div>
+        {% endif %}
+        <div class="actions">
+          <a href="{% url 'toggle_task' t.id %}">
+            {% if t.complete %}Mark Undone{% else %}Mark Done{% endif %}
+          </a>
+          <a href="{% url 'edit_task' t.id %}">Edit</a>
+          <a href="{% url 'delete_task' t.id %}" onclick="return confirm('Delete this task?')">Delete</a>
+        </div>
+      </li>
+    {% empty %}
+      <li>No tasks yet. Add one above.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
